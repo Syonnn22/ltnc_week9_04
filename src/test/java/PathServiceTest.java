@@ -5,11 +5,14 @@ import org.junit.jupiter.api.Test;
 
 public class PathServiceTest {
     @Test
-    void testGetFullFilePath() {
+    void testPathCompatibility() {
         PathService service = new PathService();
-        String result = service.getFullFilePath("downloads", "report.pdf");
+        String result = service.getFullFilePath("data", "config.txt");
 
-        // Mong đợi kết quả theo định dạng Windows
-        assertEquals("downloads\\report.pdf", result);
+        // Lấy dấu gạch chéo THỰC TẾ của hệ điều hành đang chạy job
+        String realSeparator = System.getProperty("file.separator");
+        String expected = "data" + realSeparator + "config.txt";
+
+        assertEquals(expected, result, "Đường dẫn không tương thích với OS hiện tại!");
     }
 }
