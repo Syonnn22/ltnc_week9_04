@@ -3,16 +3,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.example.PathService;
 import org.junit.jupiter.api.Test;
 
+import java.nio.file.Paths;
+
 public class PathServiceTest {
     @Test
-    void testPathCompatibility() {
+    void testGetFullFilePath() {
         PathService service = new PathService();
-        String result = service.getFullFilePath("data", "config.txt");
+        String result = service.getFullFilePath("downloads", "report.pdf");
 
-        // Lấy dấu gạch chéo THỰC TẾ của hệ điều hành đang chạy job
-        String realSeparator = System.getProperty("file.separator");
-        String expected = "data" + realSeparator + "config.txt";
-
-        assertEquals(expected, result, "Đường dẫn không tương thích với OS hiện tại!");
+        // Tạo chuỗi mong đợi dựa trên hệ điều hành hiện tại
+        String expected = Paths.get("downloads", "report.pdf").toString();
+        assertEquals(expected, result);
     }
 }
